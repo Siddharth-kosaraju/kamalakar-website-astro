@@ -261,6 +261,9 @@ if (extra.length > 0) {
  * Google Images discovers every photo on the site. Derived from dist/ — never
  * hand-maintained. Logos/icons (/images/, favicons) are deliberately skipped.
  */
+const xmlEscape = (s) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+
 function getImages(route) {
   const routeDir = route === '/' ? '' : route.replace(/^\//, '').replace(/\/$/, '');
   let html = '';
@@ -275,6 +278,7 @@ function getImages(route) {
   if (og) found.add(og[1]);
   const out = [];
   for (let src of found) {
+    src = src.replace(/&amp;/g, '&'); // HTML attribute → raw URL
     if (src.startsWith(SITE)) src = src.slice(SITE.length);
     if (!/^\/media\/[^?#]+\.(jpe?g|png|webp)$/i.test(src)) continue;
     if (!out.includes(src)) out.push(src);
@@ -289,7 +293,7 @@ const urls = routes
     const lastmod = getLastModified(route, lastmodWarnings);
     const { priority } = getGroupAndPriority(route);
     const images = getImages(route)
-      .map((src) => `\n  <image:image><image:loc>${SITE}${src}</image:loc></image:image>`)
+      .map((src) => `\n  <image:image><image:loc>${xmlEscape(SITE + src)}</image:loc></image:image>`)
       .join('');
     return `<url>
   <loc>${SITE}${route}</loc>

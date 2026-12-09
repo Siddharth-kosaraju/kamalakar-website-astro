@@ -151,13 +151,12 @@ These are encoded in `src/utils/schemas.ts` `buildPhysicianSchema()` and the con
 
 ## Current published prices (₹, INR)
 
-These prices live in **three** places and a change must update **all three** (there is no build gate that cross-checks them, so a missed copy silently ships contradictory prices):
+These prices live in **four** places and a change must update **all four** (there is no build gate that cross-checks them, so a missed copy silently ships contradictory prices):
 
 1. the yaml prose in `src/content/services/diagnostics-pricing.yaml`,
-2. the `buildPricingOfferCatalog()` call in `src/pages/services/[slug].astro` (the `OfferCatalog` JSON-LD), and
-3. the hardcoded **"Published prices (INR)"** line in `factsBlock()` inside `scripts/generate-llms.mjs` (the AI-facing `llms.txt` facts block).
-
-A fourth copy lives on the homepage (added 2026-12-06): `src/content/site/en.yaml` — `seo.homeDescription` (consultation ₹500) and the `faq.items` answers (consultation, ECG, 2D Echo, TMT, angiogram). The homepage `FAQPage` JSON-LD is derived from `faq.items`, so it follows automatically.
+2. the `buildPricingOfferCatalog()` call in `src/pages/services/[slug].astro` (the `OfferCatalog` JSON-LD),
+3. the hardcoded **"Published prices (INR)"** line in `factsBlock()` inside `scripts/generate-llms.mjs` (the AI-facing `llms.txt` facts block), and
+4. the homepage (added 2026-12-06): `src/content/site/en.yaml` — `seo.homeDescription` (consultation ₹500) and the `faq.items` answers (consultation, ECG, 2D Echo, TMT, angiogram). The homepage `FAQPage` JSON-LD is derived from `faq.items`, so it follows automatically.
 
 The same insurance rule applies: the approved wording ("Cashless and reimbursement options are available for most major procedures — please call to confirm with your provider.") is duplicated in both the yaml and `factsBlock()`; never name a specific insurer in either.
 

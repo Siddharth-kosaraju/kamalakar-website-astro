@@ -7,6 +7,7 @@
 const BRAND_SUFFIXES = [' | Kamalakar Heart Centre', ' | Dr Kamalakar'];
 const MAX_TITLE = 60;
 const MAX_DESCRIPTION = 160;
+const ABBREVIATION_BEFORE_STOP = /\b(?:Dr|Mr|Mrs|Ms|Prof|St|No|Reg|vs|approx|e\.g|i\.e)$/i;
 
 /** Append the longest brand suffix that keeps the title within 60 characters. */
 export function brandedTitle(title: string): string {
@@ -21,7 +22,13 @@ export function clampDescription(text: string, max = MAX_DESCRIPTION): string {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
   const head = clean.slice(0, max);
-  const sentenceEnd = Math.max(head.lastIndexOf('. '), head.lastIndexOf('? '), head.lastIndexOf('! '));
+  // Last real sentence end. A full stop after an abbreviation ("Dr. Kamalakar",
+  // "Reg. No. 57814") is not one — cutting there leaves "…cardiologist Dr."
+  let sentenceEnd = -1;
+  for (const m of head.matchAll(/[.?!](?= )/g)) {
+    if (m[0] === '.' && ABBREVIATION_BEFORE_STOP.test(head.slice(0, m.index))) continue;
+    sentenceEnd = m.index;
+  }
   if (sentenceEnd >= 90) return head.slice(0, sentenceEnd + 1);
   return head.slice(0, head.lastIndexOf(' ', max - 1)).replace(/[,;:\s—–-]+$/, '') + '…';
 }

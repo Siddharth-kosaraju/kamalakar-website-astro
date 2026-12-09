@@ -10,6 +10,8 @@ Use this whenever a blog topic is chosen or a post is written (`weekly-blog` Pha
 
 **Freshness:** check the export date in the zip filename. If it is older than 90 days, score with it anyway but say so in the run report and ask the owner for a new export. Never invent impressions, positions or search volumes; an unknown stays unknown.
 
+**Missing export:** `google search data/` is a local, untracked folder. If it is absent (fresh clone, another machine), score from the keyword list alone, mark D and S as unknown (0), and say in the run report that no Search Console export was available.
+
 ## Step 1 — Route the query before scoring
 
 Not every query is a blog topic. Send it to the page type that can answer it:
