@@ -9,6 +9,7 @@ import DonutChart from './DonutChart';
 interface Props {
   content: {
     heading: string;
+    homeHeading?: string;
     description: string;
     healthAlert?: string;
     symptomsDescription?: string;
@@ -56,7 +57,7 @@ const alertTriangleIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" he
           {content.healthAlert || 'Health Alert'}
         </div>
         <h2 class="text-3xl md:text-4xl font-bold font-serif text-primary dark:text-white mb-6 leading-tight">
-          {content.heading}
+          {content.homeHeading || 'Heart Disease Symptoms and Risk Factors'}
         </h2>
         <p class="text-base md:text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
           {content.symptomsDescription || 'Recognizing these symptoms early can be the difference between life and death. If you experience any of these, seek medical attention immediately.'}

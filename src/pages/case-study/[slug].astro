@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { brandedTitle, clampDescription } from '../../utils/seo';
 import SEO from '../../components/SEO.astro';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer.astro';
@@ -26,8 +27,8 @@ const content = await getSiteContent();
 // SEO title/description: prefer per-study overrides, else the H1 title / summary.
 // The H1 (study.data.title) always stays the on-page heading; metaTitle only
 // affects the <title> tag (and its shortened brand suffix).
-const seoTitle = `${study.data.metaTitle ?? study.data.title} | Kamalakar Heart Centre`;
-const seoDescription = study.data.metaDescription ?? study.data.summary;
+const seoTitle = brandedTitle(study.data.metaTitle ?? study.data.title);
+const seoDescription = clampDescription(study.data.metaDescription ?? study.data.summary);
 
 // --- Schema generation ---
 const studyUrl = `https://kamalakarheartcentre.com/case-study/${study.id}/`;

@@ -25,43 +25,16 @@ const latestPosts = (await getPublishedBlogPosts()).slice(0, 3);
 // by @id so Google sees one canonical entity, not parallel copies.
 const homepageSchema = buildHomepageSchemaGraph(content.seo.gbpUrl);
 
+// FAQPage JSON-LD is derived from the visible homepage FAQ (en.yaml `faq.items`)
+// so the markup can never drift from what patients actually see.
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Who is Dr. Kamalakar Kosaraju?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Dr. Kamalakar Kosaraju is an Interventional Cardiologist at Kamalakar Heart Centre providing diagnosis and treatment for heart diseases including angioplasty, angiogram, pacemaker implantation, hypertension and heart failure management.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Where is Kamalakar Heart Centre located?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Kamalakar Heart Centre is located at Life Hospital, Old Club Road, Kothapet, Guntur, Andhra Pradesh, 522001.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What heart treatments are available at Kamalakar Heart Centre?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'The centre provides cardiology services including ECG, 2D Echo, angiogram, angioplasty, pacemaker implantation, heart failure treatment, hypertension and cholesterol management.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'When should I consult a cardiologist?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'You should consult a cardiologist if you experience symptoms like chest pain, shortness of breath, irregular heartbeat, high blood pressure, dizziness, or a family history of heart disease.',
-      },
-    },
-  ],
+  mainEntity: content.faq.items.map((item: { question: string; answer: string }) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
 };
 
 const schemas = [homepageSchema, faqSchema];

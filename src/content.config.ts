@@ -98,7 +98,8 @@ const siteSchema = z.object({
     items: z.array(serviceItemSchema),
   }),
   education: z.object({
-    heading: z.string(),
+    heading: z.string(), // H1 of /education/ (videos + articles page)
+    homeHeading: z.string().optional(), // H2 of the homepage symptoms / risk-factors section (Education.astro)
     description: z.string(),
     healthAlert: z.string().optional(),
     symptomsDescription: z.string().optional(),

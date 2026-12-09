@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { brandedTitle, clampDescription } from '../../utils/seo';
 import SEO from '../../components/SEO.astro';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer.astro';
@@ -35,8 +36,8 @@ const content = await getSiteContent();
 // SEO title/description: prefer per-post overrides, else the H1 title / summary.
 // The H1 (post.data.title) always stays the on-page heading; metaTitle only
 // affects the <title> tag (and its shortened brand suffix).
-const seoTitle = `${post.data.metaTitle ?? post.data.title} | Kamalakar Heart Centre`;
-const seoDescription = post.data.metaDescription ?? post.data.summary;
+const seoTitle = brandedTitle(post.data.metaTitle ?? post.data.title);
+const seoDescription = clampDescription(post.data.metaDescription ?? post.data.summary);
 
 // --- Schema generation ---
 const postUrl = `https://kamalakarheartcentre.com/blog/${post.id}/`;
