@@ -4,7 +4,7 @@ import SEO from '../components/SEO.astro';
 import Header from '../components/Header';
 import Footer from '../components/Footer.astro';
 import { getSiteContent } from '../utils/content';
-import { buildPhysicianSchema, buildWebPageSchema } from '../utils/schemas';
+import { buildPhysicianSchema, DOCTOR_IMAGE } from '../utils/schemas';
 
 const content = await getSiteContent();
 
@@ -12,8 +12,12 @@ const schemas = [
   buildPhysicianSchema(),
   {
     '@context': 'https://schema.org',
-    '@type': 'MedicalWebPage',
+    // ProfilePage tells Google this page is *about* one person; mainEntity +
+    // primaryImageOfPage are what tie the doctor's photo to his name in Search.
+    '@type': ['ProfilePage', 'MedicalWebPage'],
     url: 'https://kamalakarheartcentre.com/about/',
+    mainEntity: { '@id': 'https://kamalakarheartcentre.com/#physician' },
+    primaryImageOfPage: DOCTOR_IMAGE,
     name: 'About Dr Kamalakar Kosaraju | Cardiologist in Guntur',
     description: 'About Dr Kamalakar Kosaraju, cardiologist in Guntur specialising in interventional cardiology, heart checkups, angioplasty and cardiac care.',
     inLanguage: 'en',
@@ -31,7 +35,7 @@ const schemas = [
   <SEO
     slot="head"
     title="About Dr Kamalakar Kosaraju | Cardiologist in Guntur"
-    description="Meet Dr Kamalakar Kosaraju — Interventional Cardiologist in Guntur. MBBS, MD General Medicine (Dr. NTR University), DM Cardiology (Osmania Medical College), FESC. AP Medical Council Reg. No. 57814."
+    description="Dr Kamalakar Kosaraju, interventional cardiologist in Guntur: MBBS, MD General Medicine, DM Cardiology (Osmania Medical College), FESC. APMC Reg. No. 57814."
     keywords={['about dr kamalakar kosaraju', 'cardiologist in guntur', 'heart specialist in guntur', 'interventional cardiologist guntur', 'heart doctor guntur', 'cardiac specialist guntur', 'angioplasty doctor guntur']}
     canonicalUrl="https://kamalakarheartcentre.com/about/"
     schemas={schemas}

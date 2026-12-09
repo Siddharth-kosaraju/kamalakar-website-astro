@@ -15,8 +15,8 @@ nav:
   darkMode: "Dark Mode"
 
 hero:
-  headline: "Interventional Cardiology and Heart Care in Guntur"
-  subHeadline: "Dr. Kamalakar Kosaraju, MD, DM (Cardiology), FESC — Kamalakar Heart Centre, Life Hospital."
+  headline: "Dr Kamalakar Kosaraju — Cardiologist in Guntur"
+  subHeadline: "MD, DM (Cardiology), FESC — Interventional Cardiologist at Kamalakar Heart Centre, Life Hospital, Kothapet."
   bodyText: "Diagnosis and treatment for chest pain, high blood pressure and other heart conditions."
   brandLine: "Kamalakar Heart Centre – Cardiac Care at Life Hospital, Guntur"
   trustBadge: "MD, DM (Cardiology) &bull; FESC"
@@ -31,7 +31,7 @@ hero:
 # buildPhysicianSchema() in src/utils/schemas.ts. Plain verifiable facts only —
 # no outcome claims, superlatives or unverified counts (NMC Guidelines 2026).
 stats:
-  heading: "Qualifications & Practice"
+  heading: "Dr Kamalakar Kosaraju: Qualifications and Experience"
   items:
     - value: "Since 2015"
       label: "Practising interventional cardiology in Guntur"
@@ -47,7 +47,7 @@ stats:
       label: "Andhra Pradesh Medical Council"
 
 about:
-  heading: "Interventional Cardiologist in Guntur"
+  heading: "About Dr Kamalakar Kosaraju, Interventional Cardiologist"
   p1: "Dr. Kamalakar Kosaraju is a cardiologist with an M.D. in General Medicine and a D.M. in Cardiology. He has practised as an interventional cardiologist in Guntur since 2015."
   p2: "Consultations cover diagnosis, patient education and a treatment plan for conditions such as coronary artery disease, high blood pressure and heart failure."
   experienceBadge: "10+ Years Experience"
@@ -60,7 +60,7 @@ about:
   credentialDM: "D.M. Cardiology"
 
 services:
-  heading: "Comprehensive Heart Care Services"
+  heading: "Heart Tests and Treatments in Guntur"
   expertiseChip: "Our Expertise"
   description: "Cardiac diagnosis, treatment and preventive heart care in Guntur."
   learnMore: "Learn more"
@@ -80,7 +80,10 @@ services:
       desc: "ECG and 2D echocardiography help evaluate heart rhythm heart structure and cardiac function. These diagnostic tests support early detection of heart disease and guide effective treatment."
 
 education:
-  heading: "Patient Education & Resources"
+  # `heading` is the H1 of the /education/ page (videos + articles). The homepage
+  # section (Education.astro) shows symptoms + risk factors, so it has its own heading.
+  heading: "Heart Health Videos by Dr Kamalakar"
+  homeHeading: "Heart Disease Symptoms and Risk Factors"
   description: "Watch Dr. Kamalakar explain complex procedures and stay updated with the latest in cardiac care."
   healthAlert: "Health Alert"
   symptomsDescription: "Recognizing these symptoms early can be the difference between life and death. If you experience any of these, seek medical attention immediately."
@@ -219,7 +222,7 @@ education:
       publisher: "Mayo Clinic"
 
 gallery:
-  heading: "Cardiology Facility in Guntur"
+  heading: "Inside the Clinic: ECG, 2D Echo and TMT Facilities"
   description: "Diagnostic equipment available for cardiac evaluation, treatment and routine heart checkups."
   close: "Close"
   imageCounter: "of"
@@ -244,7 +247,7 @@ gallery:
       aspectRatio: "square"
 
 preventive:
-  heading: "Protect Your Heart with Preventive Care"
+  heading: "Preventive Heart Checkups in Guntur"
   description: "Preventive cardiac care focuses on identifying risk factors before serious heart disease develops. Patients receive guidance on lifestyle changes, medical management, and regular screenings."
   riskFactors:
     - "High blood pressure"
@@ -256,7 +259,7 @@ preventive:
   closingText: "Managing these conditions early helps reduce the risk of heart attacks and other cardiovascular complications."
 
 whyChoose:
-  heading: "Heart Care at Kamalakar Heart Centre, Guntur"
+  heading: "Kamalakar Heart Centre at Life Hospital, Kothapet"
   subheading: "Cardiac consultation, diagnostics and interventional cardiology at Life Hospital, Kothapet, Guntur."
   points:
     - "Interventional cardiologist on site"
@@ -271,7 +274,7 @@ appointment:
   callBtn: "Call for an Appointment"
 
 faq:
-  heading: "Frequently Asked Questions"
+  heading: "Questions Patients Ask a Cardiologist in Guntur"
   commonQuestions: "Common Questions"
   subtitle: "Get clarity on cardiac care, consultation, and treatment at Kamalakar Heart Centre."
   stillHaveQuestions: "Still have questions?"
@@ -281,15 +284,19 @@ faq:
       answer: "Dr Kamalakar Kosaraju, interventional cardiologist, consults at Kamalakar Heart Centre, Life Hospital, Old Club Road, Kothapet, Guntur – 522001. He treats chest pain, coronary artery disease, high blood pressure and other heart conditions."
     - question: "What is the consultation fee?"
       answer: "A cardiology consultation with Dr Kamalakar Kosaraju costs ₹500 and includes a basic ECG."
+    - question: "What do ECG, 2D Echo and TMT tests cost in Guntur?"
+      answer: "At Kamalakar Heart Centre, an ECG costs ₹200, 2D Echocardiography ₹1,000 and a Treadmill Test (TMT) ₹1,200. A coronary angiogram costs ₹15,000."
     - question: "Is angioplasty treatment available with an interventional cardiologist in Guntur?"
       answer: "Yes. Dr Kamalakar Kosaraju performs coronary angiography and angioplasty at Life Hospital, Kothapet, Guntur."
     - question: "Where can I get heart checkup and heart disease treatment in Guntur, AP?"
       answer: "Heart checkups (consultation, ECG, 2D Echo and TMT) and treatment for heart disease are available at Kamalakar Heart Centre, Life Hospital, Kothapet, Guntur."
     - question: "What are the OPD hours and how do I book an appointment?"
       answer: "OPD hours are Monday to Saturday, 10:00 AM to 6:00 PM. Call 99594 23566 for appointments."
+    - question: "When should I consult a cardiologist?"
+      answer: "Consult a cardiologist if you have chest pain, shortness of breath, an irregular heartbeat, high blood pressure, dizziness, or a family history of heart disease."
 
 contact:
-  heading: "Appointments and Location"
+  heading: "Appointments, Timings and Location in Kothapet, Guntur"
   addressLabel: "Address"
   hoursLabel: "OPD Hours"
   contactLabel: "Phone"
@@ -305,10 +312,10 @@ contact:
 seo:
   title: "Interventional Cardiologist in Guntur | Dr Kamalakar Kosaraju, MD, DM"
   description: "Interventional Cardiologist in Guntur. Dr Kamalakar Kosaraju (MD, DM, FESC) — angioplasty, angiogram, ECG, 2D Echo, TMT. Call 99594 23566 for appointments."
-  homeTitle: "Interventional Cardiologist in Guntur | Dr Kamalakar Kosaraju, MD, DM"
-  homeDescription: "Interventional Cardiologist in Guntur. Dr Kamalakar Kosaraju (MD, DM, FESC) — angioplasty, angiogram, ECG, 2D Echo, TMT. Call 99594 23566 for appointments."
-  educationTitle: "Education and Medical Training | Dr Kamalakar Kosaraju"
-  educationDescription: "Learn about the medical education training and cardiology qualifications of Dr Kamalakar Kosaraju including MD General Medicine and DM Cardiology."
+  homeTitle: "Cardiologist & Heart Specialist in Guntur | Dr Kamalakar"
+  homeDescription: "Cardiologist in Guntur: Dr Kamalakar Kosaraju (MD, DM, FESC), Kamalakar Heart Centre, Kothapet. Consultation ₹500; ECG, 2D Echo, TMT, angiogram. Tel 99594 23566"
+  educationTitle: "Heart Health Videos & Patient Guides | Dr Kamalakar Kosaraju"
+  educationDescription: "Short videos by Dr Kamalakar Kosaraju, cardiologist in Guntur, on heart tests, heart attack warning signs, cholesterol and prevention, plus patient reading."
   keywords:
     - "cardiologist in guntur"
     - "heart specialist in guntur"

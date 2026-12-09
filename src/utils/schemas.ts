@@ -33,6 +33,22 @@ function durationToISO(duration: string): string {
   return `PT${duration}`;
 }
 
+/**
+ * The doctor's photo as a full ImageObject (not a bare URL). Google uses the
+ * dimensions + caption when choosing a search-result thumbnail and when
+ * indexing the photo for Google Images. Dimensions must match the real file
+ * (public/media/dr-kamalakar.jpg is 1024×1024).
+ */
+export const DOCTOR_IMAGE = {
+  '@type': 'ImageObject',
+  '@id': `${CANONICAL_BASE}/#doctor-photo`,
+  url: `${CANONICAL_BASE}/media/dr-kamalakar.jpg`,
+  contentUrl: `${CANONICAL_BASE}/media/dr-kamalakar.jpg`,
+  width: 1024,
+  height: 1024,
+  caption: 'Dr. Kamalakar Kosaraju, Interventional Cardiologist, Kamalakar Heart Centre, Guntur',
+};
+
 export function buildBusinessSchema(gbpUrl?: string) {
   const schema: Record<string, any> = {
     '@context': 'https://schema.org',
@@ -103,7 +119,7 @@ export function buildPhysicianSchema() {
     jobTitle: 'Interventional Cardiologist',
     medicalSpecialty: 'Cardiology',
     description: 'MBBS and M.D. General Medicine (Gold Medalist) from Dr. NTR University of Health Sciences, Vijayawada. D.M. Cardiology from Osmania Medical College, Hyderabad (2012–2015) — the three-year super-specialty residency program. Fellow of the European Society of Cardiology (FESC). Andhra Pradesh Medical Council registration #57814. 3,000+ coronary angiograms and 1,000+ angioplasty procedures performed.',
-    image: `${CANONICAL_BASE}/media/dr-kamalakar.jpg`,
+    image: DOCTOR_IMAGE,
     url: `${CANONICAL_BASE}/`,
     telephone: '+919959423566',
     alumniOf: [
@@ -202,6 +218,7 @@ export function buildWebPageSchema(page: 'home' | 'education') {
     inLanguage: 'en',
     isPartOf: { '@type': 'WebSite', url: `${CANONICAL_BASE}/`, name: 'Kamalakar Heart Centre' },
     about: { '@type': 'MedicalSpecialty', name: 'Cardiology' },
+    ...(isHome ? { primaryImageOfPage: DOCTOR_IMAGE } : {}),
     speakable: {
       '@type': 'SpeakableSpecification',
       cssSelector: isHome
@@ -313,6 +330,16 @@ export function buildHomepageSchemaGraph(gbpUrl?: string) {
         url: `${CANONICAL_BASE}/`,
         name: 'Kamalakar Heart Centre',
         publisher: { '@id': `${CANONICAL_BASE}/#organization` },
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${CANONICAL_BASE}/#webpage`,
+        url: `${CANONICAL_BASE}/`,
+        isPartOf: { '@id': `${CANONICAL_BASE}/#website` },
+        about: { '@id': `${CANONICAL_BASE}/#physician` },
+        // The image Google should treat as this page's thumbnail.
+        primaryImageOfPage: DOCTOR_IMAGE,
         inLanguage: 'en-IN',
       },
       buildBusinessSchema(gbpUrl),

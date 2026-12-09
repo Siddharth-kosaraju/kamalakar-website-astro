@@ -40,6 +40,7 @@ Understanding this is critical for writing posts that integrate correctly:
 
 ALWAYS read these files first to understand existing patterns:
 
+0. **Priority topic queue** -- Read `.claude/skills/weekly-blog/reference/priority-topics.md`. When the user has not named a topic, write the first `open` row before anything else. When they have named one, score it with `.claude/skills/weekly-blog/reference/search-console-rubric.md` and tell them if an `open` queue topic scores higher. Use the rubric's Step 3 for keyword wording, headings, FAQ and internal links.
 1. **Existing blog posts** -- Read ALL files in `src/content/blog/*.md` to match style and avoid duplication
 2. **Site SEO keywords** -- Read `src/content/site/en.yaml` (the `seo.keywords` array)
 3. **Content schema** -- The blog schema is defined in `src/content.config.ts`

@@ -1,0 +1,23 @@
+keyword,volume,kd,intent,priority,cluster,is_pillar,ai_overview_present,source,notes
+cardiologist in guntur,,,commercial,target,cardiologist_guntur,true,,manual,GSC Apr 2026: ~30 impressions across variants at position 13-17; page one is held by directories
+heart specialist guntur,,,commercial,easy_win,cardiologist_guntur,false,,manual,GSC: 36 impressions at position 5-8 and zero clicks; now in homepage title
+interventional cardiologist guntur,,,commercial,easy_win,cardiologist_guntur,false,,manual,GSC: position 9; low demand; kept in About heading
+heart doctor guntur,,,commercial,target,cardiologist_guntur,false,,manual,GSC variants: heart related doctor; heart problem doctor
+cardiac hospital guntur,,,commercial,hard,cardiologist_guntur,false,,manual,GSC: position 32; hospital chains dominate
+cardiologist near me,,,transactional,content,cardiologist_guntur,false,,manual,Driven by the Google Business Profile more than the site
+dr kamalakar cardiologist,,,transactional,easy_win,brand,true,,manual,GSC: 36 impressions at position 4.8; highest-click query
+kamalakar hospital,,,transactional,easy_win,brand,false,,manual,GSC: position 8.8; searchers say hospital not heart centre
+kamalakar heart centre,,,transactional,easy_win,brand,false,,manual,Brand name; now in homepage description and section heading
+2d echo cost,,,transactional,easy_win,test_costs,true,,manual,GSC: 2d echo test cost in guntur at position 12; no Guntur-specific price page found in web search
+tmt test price,,,transactional,easy_win,test_costs,false,,manual,GSC: echo and tmt test price 24 impressions at position 66
+ecg test guntur,,,transactional,target,test_costs,false,,manual,GSC variants: ecg near me; ecg centre near me; ecg hospital
+angiogram cost guntur,,,transactional,easy_win,test_costs,false,,competitor,GSC: position 13; aggregator page ranks with estimated ranges only
+angioplasty cost guntur,,,transactional,target,test_costs,false,,competitor,Aggregators rank with estimates; site has a real published starting price
+heart checkup guntur,,,commercial,target,heart_checkup,true,,manual,GSC variant: full heart checkup near me at position 11
+tmt test near me,,,transactional,target,heart_checkup,false,,manual,GSC: position 10
+echo test near me,,,transactional,target,heart_checkup,false,,manual,GSC variants: nearby echo test centre; ecg and 2d echo test near me
+bp specialist,,,commercial,target,conditions,true,,manual,GSC: bp specialist; blood pressure specialist doctor; hypertension specialist near me
+cholesterol doctor,,,commercial,target,conditions,false,,manual,GSC: cholesterol doctor near me at position 12
+heart failure doctor,,,commercial,target,conditions,false,,manual,GSC: heart failure doctor near me at position 9
+heart attack doctor,,,transactional,target,conditions,false,,manual,GSC: heart attack doctor near me at position 4.5
+chest pain doctor,,,informational,content,conditions,false,,paa,When to see a cardiologist is a recurring question in results
