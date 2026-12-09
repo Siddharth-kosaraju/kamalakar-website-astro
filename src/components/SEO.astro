@@ -4,6 +4,12 @@
  * This replaces the runtime DOM manipulation from the old SEO.tsx.
  * Everything is computed at build time.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { imageMetadata } from 'astro/assets/utils';
+
+const SITE_ORIGIN = 'https://kamalakarheartcentre.com';
+
 interface Props {
   title: string;
   description: string;
@@ -38,12 +44,32 @@ const {
   articleModifiedTime,
   articleAuthor,
 } = Astro.props;
+
+// Real pixel dimensions of the og:image, read from public/ at build time.
+// (These were previously hardcoded to 1200×630, which no image on the site
+// actually is — wrong dimensions make crawlers distrust or mis-crop the image.)
+let ogImageWidth: number | undefined;
+let ogImageHeight: number | undefined;
+if (ogImage.startsWith(SITE_ORIGIN + '/')) {
+  try {
+    const file = join(process.cwd(), 'public', decodeURIComponent(ogImage.slice(SITE_ORIGIN.length)));
+    const meta = await imageMetadata(new Uint8Array(readFileSync(file)), file);
+    ogImageWidth = meta.width;
+    ogImageHeight = meta.height;
+  } catch {
+    // Unknown size — omit the width/height tags rather than guess.
+  }
+}
 ---
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
 <meta name="description" content={description} />
 {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+
+<!-- Allow Google to show a large image preview / thumbnail beside the result.
+     (Pages that must not be indexed declare their own noindex robots tag.) -->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
 <!-- Canonical -->
 <link rel="canonical" href={canonicalUrl} />
@@ -63,8 +89,8 @@ const {
 <meta property="og:type" content={ogType} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+{ogImageWidth && <meta property="og:image:width" content={String(ogImageWidth)} />}
+{ogImageHeight && <meta property="og:image:height" content={String(ogImageHeight)} />}
 <meta property="og:image:alt" content="Dr. Kamalakar Kosaraju - Kamalakar Heart Centre" />
 <meta property="og:locale" content="en_IN" />
 <meta property="og:site_name" content="Kamalakar Heart Centre" />

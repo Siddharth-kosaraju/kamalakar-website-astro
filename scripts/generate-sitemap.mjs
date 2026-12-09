@@ -255,22 +255,52 @@ if (extra.length > 0) {
   extra.forEach((r) => console.log(`  - ${r}`));
 }
 
+/**
+ * Image sitemap extension. For each route, list the content images that the
+ * built page actually renders (<img src="/media/…">) plus its og:image, so
+ * Google Images discovers every photo on the site. Derived from dist/ — never
+ * hand-maintained. Logos/icons (/images/, favicons) are deliberately skipped.
+ */
+function getImages(route) {
+  const routeDir = route === '/' ? '' : route.replace(/^\//, '').replace(/\/$/, '');
+  let html = '';
+  try {
+    html = readFileSync(join(DIST, routeDir, 'index.html'), 'utf-8');
+  } catch {
+    return [];
+  }
+  const found = new Set();
+  for (const m of html.matchAll(/<img\b[^>]*?\bsrc\s*=\s*["']([^"']+)["']/gi)) found.add(m[1]);
+  const og = html.match(/<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i);
+  if (og) found.add(og[1]);
+  const out = [];
+  for (let src of found) {
+    if (src.startsWith(SITE)) src = src.slice(SITE.length);
+    if (!/^\/media\/[^?#]+\.(jpe?g|png|webp)$/i.test(src)) continue;
+    if (!out.includes(src)) out.push(src);
+  }
+  return out;
+}
+
 // Generate sitemap XML with real lastmod dates
 const lastmodWarnings = [];
 const urls = routes
   .map((route) => {
     const lastmod = getLastModified(route, lastmodWarnings);
     const { priority } = getGroupAndPriority(route);
+    const images = getImages(route)
+      .map((src) => `\n  <image:image><image:loc>${SITE}${src}</image:loc></image:image>`)
+      .join('');
     return `<url>
   <loc>${SITE}${route}</loc>
   <lastmod>${lastmod}</lastmod>
-  <priority>${priority}</priority>
+  <priority>${priority}</priority>${images}
 </url>`;
   })
   .join('\n');
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls}
 </urlset>
 `;
