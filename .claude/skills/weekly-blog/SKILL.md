@@ -1,7 +1,7 @@
 ---
 name: weekly-blog
 description: "Weekly news-driven blog pipeline for Kamalakar Heart Centre: research current cardiac-health news and trends in India, pick a topic, write an NMC-compliant educational post with an AI-generated hero illustration, build, review, fix, deploy to production and verify. Runs unattended every Friday ~10 PM IST via the scheduled task `weekly-heart-blog`. Trigger: 'weekly blog', 'run the weekly blog', 'publish this week's blog', 'news-driven blog'."
-version: "1.0.0"
+version: "1.1.0"
 ---
 
 # Weekly Blog — news → topic → post → production
@@ -26,7 +26,19 @@ grep -h "^title:\|^date:" src/content/blog/*.md
 - If tracked files are modified, or a build config (`astro.config.mjs`, `postcss.config.*`, `vite.config.*`, `package.json`) differs from `origin/main` — **STOP** (global supply-chain rule).
 - If a post dated within the last 5 days already exists, the week is done — **STOP** (report "already published").
 
-## Phase 1 — Topic research (deep)
+## Phase 1 — Topic selection
+
+### 1a. Priority queue first (search-led)
+
+Read `reference/priority-topics.md`. If any row has status `open`, **take the first one, top to bottom, and skip 1b**. Its working title, primary keyword, category and the per-topic note are the brief; go to Phase 2 for sources. Before writing, re-check it against existing titles in `src/content/blog/`: if it has since been covered, mark the row `skipped` with a reason and take the next `open` row.
+
+Use `reference/search-console-rubric.md` Step 3 while writing (primary keyword wording, `##` questions from query variants, FAQ entries, internal links). If the Search Console export in `google search data/` is older than 90 days, say so in the final report.
+
+A queue post has no news hook: the intro opens with the patient's question instead. Everything else in Phases 2–7 applies unchanged, including the no-prices rule.
+
+Only when no row is `open` continue to 1b.
+
+### 1b. News-driven topic (queue empty)
 
 Load `WebSearch`. Run 4–6 searches **in one turn**, `mode: "extended"`, including the current month and year:
 
@@ -35,6 +47,8 @@ Load `WebSearch`. Run 4–6 searches **in one turn**, `mode: "extended"`, includ
 - seasonal angle for the month (winter cold / summer heat / monsoon infections / festival diet / air pollution / exam-and-work stress)
 - `young Indians heart disease <year>`; `hypertension OR diabetes OR cholesterol India new guideline <year>`
 - anything Andhra Pradesh / Telugu-states specific
+
+Score the shortlisted topics with `reference/search-console-rubric.md` (route, then score) and prefer the higher score when two news topics are otherwise equal. A `backlog` row in the queue beats a weak news week.
 
 Pick **one** topic by: (1) genuinely current, reported by more than one outlet this month; (2) lends itself to precautions and behaviour change; (3) **not already covered** — compare against every existing title; a new angle on an old topic is acceptable only if the primary keyword differs; (4) relevant to patients in Guntur; (5) has peer-reviewed or institutional evidence behind it.
 
@@ -58,7 +72,7 @@ Frontmatter (all fields):
 ```yaml
 title: "<H1, 50–65 chars, primary keyword>"
 category: "<one of the 6 BLOG_CATEGORIES in src/content.config.ts>"
-metaTitle: "<≤ 40 chars, NO brand — template appends ' | Kamalakar Heart Centre'>"
+metaTitle: "<≤ 50 chars, primary keyword first, NO brand — the template adds a brand suffix only when the result stays within 60 chars>"
 summary: "<1–2 sentences; feeds llms.txt, RSS, cards>"
 metaDescription: "<150–160 chars, primary keyword in first 60>"
 date: <today>
@@ -111,7 +125,7 @@ npm run build
 
 - Read every scanner hit in context. Expected false positives: the `best-food-habits-for-a-healthy-heart` slug in a link; the "AI-generated" alt text. Anything else: rewrite. Then do the manual `nmc-check` Step 3 pass over title, meta, tags, alt text, FAQ questions, on-image text.
 - Build must print `[sitemap] Generated … N URLs`, `[llms] Generated … N URLs`, `[verify-canonicals] OK` with N = previous + 1, and the slug must appear once each in `dist/sitemap.xml`, `dist/llms.txt`, `dist/feed.xml`.
-- In `dist/blog/<slug>/index.html` assert: `<title>` ≤ ~65 chars with exactly one brand suffix · meta description = `metaDescription` · canonical == og:url (https, bare domain, trailing slash) · og:image = the hero · og:type article · JSON-LD has `BlogPosting`, `MedicalWebPage`, `BreadcrumbList`, `FAQPage`.
+- In `dist/blog/<slug>/index.html` assert: `<title>` ≤ 60 chars with at most one brand suffix (`src/utils/seo.ts` `brandedTitle`) · meta description = `metaDescription` · canonical == og:url (https, bare domain, trailing slash) · og:image = the hero · og:type article · JSON-LD has `BlogPosting`, `MedicalWebPage`, `BreadcrumbList`, `FAQPage`.
 - Preview: `preview_start {name: "astro-preview"}` → open `/blog/<slug>/` and `/blog/`. Check desktop and `resize_window` mobile: hero renders with the AI caption, callouts styled, no horizontal overflow, no console errors, every in-article internal link returns 200, new post is the "Latest article" on `/blog/`. Reset the viewport.
 - Fix what you find and rebuild until clean. **Any build-gate failure or unresolved NMC BLOCKER/HIGH → STOP, do not deploy.**
 
@@ -121,7 +135,9 @@ Commit **before** deploying (sitemap `lastmod` and `dateModified` come from `git
 
 ```bash
 git add src/content/blog/<slug>.md public/media/blog-<topic>-hero.jpg public/media/blog-<topic>-hero.webp
-git diff --staged --stat          # exactly these files; read the diff
+# queue topic? mark its row `done` (slug + date) and add the file:
+git add .claude/skills/weekly-blog/reference/priority-topics.md
+git diff --staged --stat          # exactly these files (plus priority-topics.md for a queue topic); read the diff
 git commit -m "feat(blog): add weekly post — <title>"   # + Co-Authored-By trailer
 git push -u origin blog/<YYYY-MM-DD>-<slug>
 gh pr create --fill --base main
@@ -144,9 +160,10 @@ curl -sS "https://kamalakarheartcentre.com/blog/<slug>/?cb=$RANDOM" | grep -oE '
 
 All 200; sitemap count = build count; live title/canonical/FAQPage present. Allow 1–2 minutes for the invalidation before concluding anything is wrong.
 
-Final report (short): topic and why it was picked · live URL · sources used · hero (rendered or omitted) · commit SHA, PR URL, invalidation Id · every judgement call · any STOP reason · reminder to re-submit `sitemap.xml` in Google Search Console.
+Final report (short): topic and why it was picked (queue row and rubric score, or news pick) · live URL · sources used · hero (rendered or omitted) · commit SHA, PR URL, invalidation Id · every judgement call · any STOP reason · reminder to re-submit `sitemap.xml` in Google Search Console.
 
 ## Maintenance
 
 - 2026-12-06 — v1.0.0, first run: `winter-heart-attack-risk-precautions`.
+- 2026-12-09 — v1.1.0: Phase 1 reads the search-led queue (`reference/priority-topics.md`) before the news pick; added `reference/search-console-rubric.md`; title suffix is now conditional (`brandedTitle`).
 - If an image-generation API key is ever configured, Phase 4 step 1 may use it instead; the no-people rule, the visual check and `heroImageAi: true` still apply.
